@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#059669" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>MINI · 방콕 연말연시 일정 (12/26 ~ 1/2)</title>
+  <style>
+    :root{
+      --bg:#f6f7fb; --card:#fff; --text:#172033; --muted:#6b7280; --line:#e8ebf1;
+      --primary:#2563eb; --primary-soft:#eff6ff; --danger:#dc2626; --ok:#059669;
+      --shadow:0 8px 30px rgba(15,23,42,.08); --radius:18px;
+      --safe-bottom:max(14px, env(safe-area-inset-bottom));
+    }
+
+    body.dark-mode{
+      --bg:#0f172a; --card:#172033; --text:#f8fafc; --muted:#a8b2c3; --line:#2b3648;
+      --primary:#60a5fa; --primary-soft:#172a46; --danger:#f87171; --ok:#34d399;
+      --shadow:0 8px 30px rgba(0,0,0,.32);
+    }
+    body.dark-mode .app{background:var(--bg)}
+    body.dark-mode .day-btn{background:var(--card);color:#cbd5e1}
+    body.dark-mode .day-btn.active{background:#f8fafc;color:#111827;border-color:#f8fafc}
+    body.dark-mode .today-btn{background:var(--primary-soft);color:var(--primary)}
+    body.dark-mode .progress{background:#263246}
+    body.dark-mode .tip{color:#c3cad6}
+    body.dark-mode .event+.event,body.dark-mode .check-row,body.dark-mode .info-row,body.dark-mode .budget-row{border-color:#253044}
+    body.dark-mode .event-icon,body.dark-mode .chip,body.dark-mode .action,body.dark-mode .info-icon,body.dark-mode .metric{background:#202b3d;border-color:#2e3a4f;color:#d8dee9}
+    body.dark-mode .time,body.dark-mode .tag{background:#222e41;color:#d6deea}
+    body.dark-mode .event-done-btn,body.dark-mode .check-btn{background:#172033;border-color:#526079}
+    body.dark-mode .chip.transport{background:#153329;color:#6ee7b7;border-color:#20543e}
+    body.dark-mode .chip.cost{background:#3a2a17;color:#fdba74;border-color:#5b3b19}
+    body.dark-mode .chip.note{background:#3a2028;color:#fda4af;border-color:#5b2b36}
+    body.dark-mode .chip.common{background:#3b3219;color:#fde68a;border-color:#5c4b1d}
+    body.dark-mode .bottom-nav{background:rgba(15,23,42,.92);border-color:#273246}
+    body.dark-mode .landing-card{background:var(--card)}
+    .hero-actions{display:flex;gap:8px;flex:0 0 auto;align-items:center}
+    .theme-toggle,.lang-select{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.24);border-radius:12px;min-width:42px;height:42px;display:grid;place-items:center;cursor:pointer;font-size:18px}
+    .lang-select{padding:0 10px;font-size:13px;font-weight:800;appearance:none;-webkit-appearance:none;text-align:center}
+    .lang-select option{color:#172033;background:#fff}
+    .theme-toggle:focus-visible,.lang-select:focus-visible,.share-btn:focus-visible{outline:3px solid rgba(255,255,255,.75);outline-offset:3px}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR","Noto Sans SC","Noto Sans Thai",sans-serif}
+    button,a,select{font:inherit}
+    button{border:0}
+    .app{width:100%;max-width:760px;height:100dvh;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;position:relative;overflow:hidden}
+    .hero{color:#fff;padding:calc(16px + env(safe-area-inset-top)) 18px 16px;flex:0 0 auto;background:linear-gradient(135deg,#2563eb,#06b6d4);box-shadow:0 5px 22px rgba(37,99,235,.22);z-index:20}
+    .theme-rose .hero{background:linear-gradient(135deg,#e11d48,#f97316)}
+    .theme-forest .hero{background:linear-gradient(135deg,#059669,#0f766e)}
+    .theme-violet .hero{background:linear-gradient(135deg,#7c3aed,#4f46e5)}
+    .theme-slate .hero{background:linear-gradient(135deg,#334155,#0f172a)}
+    .hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+    .eyebrow{font-size:12px;font-weight:800;opacity:.78;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    h1{font-size:24px;line-height:1.18;margin:4px 0 6px;font-weight:850;letter-spacing:-.03em}
+    .hero-meta{font-size:13px;opacity:.9;display:flex;gap:7px;flex-wrap:wrap}
+    .share-btn{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.24);border-radius:12px;min-width:42px;height:42px;display:grid;place-items:center;cursor:pointer}
+    .plan-switch{display:flex;gap:6px;overflow:auto;padding-top:12px;scrollbar-width:none}.plan-switch::-webkit-scrollbar{display:none}
+    .plan-btn{flex:0 0 auto;padding:8px 12px;border-radius:999px;background:rgba(15,23,42,.16);color:rgba(255,255,255,.82);font-size:12px;font-weight:800;cursor:pointer}
+    .plan-btn.active{background:#fff;color:#172033}
+    main{flex:1;overflow:auto;padding:14px 14px calc(84px + var(--safe-bottom));scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+    .today-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+    .day-tabs{display:flex;gap:8px;overflow:auto;scrollbar-width:none;flex:1}.day-tabs::-webkit-scrollbar{display:none}
+    .day-btn{flex:0 0 auto;padding:9px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:12px;font-weight:800;color:#667085;cursor:pointer;box-shadow:0 1px 2px rgba(15,23,42,.02)}
+    .day-btn.active{background:#172033;color:#fff;border-color:#172033}
+    .today-btn{flex:0 0 auto;padding:9px 11px;border-radius:12px;background:var(--primary-soft);color:var(--primary);font-size:12px;font-weight:800;cursor:pointer}
+    .day-pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 2px}
+    .day-pager-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);cursor:pointer;box-shadow:0 2px 12px rgba(15,23,42,.04)}
+    .day-pager-copy{display:flex;flex-direction:column;gap:4px;text-align:left;min-width:0}
+    .day-pager-btn.next .day-pager-copy{text-align:right}
+    .day-pager-copy strong{font-size:14px;font-weight:850}
+    .day-pager-copy small{font-size:11px;color:var(--muted)}
+    .day-pager-arrow{font-size:20px;color:var(--primary)}
+    .day-pager-btn:disabled{opacity:.4;cursor:default;box-shadow:none}
+    .day-pager-btn:not(:disabled):hover{border-color:var(--primary)}
+    .day-pager-btn:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+    .day-pager-position{grid-column:1/-1;text-align:center;font-size:11px;font-weight:750;color:var(--muted);margin:1px 0 0}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 2px 12px rgba(15,23,42,.04);margin-bottom:12px;overflow:hidden}
+    .day-head{padding:16px 16px 12px}
+    .day-date{font-size:12px;font-weight:850;color:var(--primary)}
+    .day-title{font-size:19px;font-weight:850;letter-spacing:-.025em;margin-top:3px}
+    .day-note{margin-top:8px;font-size:13px;color:var(--muted);line-height:1.55;white-space:pre-wrap}
+    .progress{height:6px;border-radius:99px;background:#eef1f5;overflow:hidden;margin-top:12px}.progress>span{height:100%;display:block;background:var(--ok);border-radius:99px}
+    .progress-text{font-size:11px;color:#8a94a6;margin-top:5px}
+    .tips{padding:14px 16px}.tips-title{font-size:12px;font-weight:850;color:#8992a3;margin-bottom:8px}.tip{display:flex;gap:8px;font-size:13px;color:#4b5563;line-height:1.45;margin:6px 0}.tip::before{content:'•';color:var(--primary);font-weight:900}
+    .timeline{padding:2px 12px 6px}
+    .event{position:relative;display:grid;grid-template-columns:44px 1fr;gap:11px;padding:14px 2px 15px}
+    .event+.event{border-top:1px solid #f0f2f6}
+    .event-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:#f6f7fb;border:1px solid var(--line)}
+    .event-main{min-width:0}
+    .event-top{display:flex;align-items:center;gap:7px;min-height:25px}.time{font-size:12px;font-weight:850;color:#596273;background:#f3f4f6;padding:4px 7px;border-radius:7px}.event-done-btn{margin-left:auto;width:28px;height:28px;border-radius:50%;border:2px solid #d6dbe4;background:#fff;color:#fff;cursor:pointer;font-size:12px;font-weight:900}.event.done .event-done-btn{background:var(--ok);border-color:var(--ok)}
+    .event.done .event-title,.event.done .event-desc{opacity:.48}.event.done .event-title{text-decoration:line-through}
+    .event-title{font-size:16px;font-weight:830;letter-spacing:-.02em;margin-top:7px;line-height:1.32}.event-desc{font-size:13px;line-height:1.55;color:var(--muted);margin-top:5px;white-space:pre-wrap}
+    .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chip{font-size:11px;font-weight:750;padding:5px 7px;border-radius:8px;background:#f5f7fa;color:#566072;border:1px solid #edf0f4}.chip.transport{background:#ecfdf5;color:#047857;border-color:#d1fae5}.chip.cost{background:#fff7ed;color:#c2410c;border-color:#ffedd5}.chip.note{background:#fff1f2;color:#be123c;border-color:#ffe4e6}.chip.common{background:#fffbeb;color:#a16207;border-color:#fef3c7}
+    .actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.action{padding:7px 9px;border-radius:9px;font-size:11px;font-weight:800;cursor:pointer;text-decoration:none;background:#f5f7fa;color:#475569}.action.primary{background:var(--primary-soft);color:var(--primary)}
+    .section-title{font-size:13px;font-weight:850;color:#697386;padding:14px 16px 7px}
+    .empty{padding:32px 18px;text-align:center;color:#9aa3b2;font-size:13px}
+    .check-row,.info-row,.budget-row{display:flex;align-items:center;gap:11px;padding:14px 16px;border-top:1px solid #f0f2f6}.check-row:first-of-type,.info-row:first-of-type,.budget-row:first-of-type{border-top:0}
+    .check-btn{width:23px;height:23px;flex:0 0 auto;border-radius:7px;border:2px solid #d7dce5;background:#fff;color:#fff;font-weight:900;cursor:pointer}.check-row.checked .check-btn{background:var(--ok);border-color:var(--ok)}.check-row.checked .check-text{text-decoration:line-through;color:#a1a8b3}.check-text{font-size:14px;flex:1}.tag{font-size:10px;font-weight:800;color:#64748b;background:#f3f4f6;padding:4px 6px;border-radius:6px}
+    .budget-summary{padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{padding:13px;border-radius:14px;background:#f7f8fb}.metric small{display:block;color:#8490a3;font-size:11px;font-weight:800;margin-bottom:4px}.metric strong{font-size:18px}.budget-row{cursor:pointer}.budget-row.paid{opacity:.5}.budget-row.paid .budget-name{text-decoration:line-through}.budget-name{flex:1;font-size:14px;font-weight:700}.budget-amt{font-size:13px;font-weight:850}.budget-cat{font-size:10px;color:#8b95a6;margin-top:3px}
+    .info-row{cursor:pointer}.info-icon{width:34px;height:34px;border-radius:10px;background:#f5f7fa;display:grid;place-items:center}.info-text{flex:1;min-width:0}.info-label{font-size:14px;font-weight:780}.info-val{font-size:12px;color:#929aaa;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.go{font-size:11px;font-weight:850;color:var(--primary);background:var(--primary-soft);padding:6px 8px;border-radius:8px}
+    .bottom-nav{position:absolute;left:0;right:0;bottom:0;padding:8px 10px var(--safe-bottom);background:rgba(255,255,255,.92);backdrop-filter:blur(18px);border-top:1px solid rgba(226,232,240,.9);display:grid;grid-template-columns:repeat(4,1fr);z-index:50}
+    .nav-btn{background:transparent;color:#9aa3b2;padding:7px 4px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:800;cursor:pointer}.nav-btn .ico{font-size:19px;line-height:1}.nav-btn.active{color:var(--primary)}
+    .landing{height:100%;display:grid;place-items:center;padding:24px}.landing-card{max-width:420px;width:100%;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:28px;text-align:center}.landing-emoji{font-size:54px}.landing h2{margin:12px 0 8px}.landing p{color:var(--muted);font-size:14px;line-height:1.55}.landing a{display:block;margin-top:18px;background:#172033;color:white;text-decoration:none;padding:13px;border-radius:12px;font-weight:800}
+    .toast{position:absolute;left:50%;bottom:calc(86px + var(--safe-bottom));transform:translateX(-50%) translateY(10px);opacity:0;pointer-events:none;background:#172033;color:white;padding:9px 12px;border-radius:10px;font-size:12px;font-weight:750;transition:.2s;z-index:99}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    @media(min-width:761px){.app{box-shadow:0 20px 60px rgba(15,23,42,.15)}main{padding-left:18px;padding-right:18px}}
+  </style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="hero" id="hero">
+    <div class="hero-top">
+      <div style="min-width:0">
+        <div class="eyebrow" id="destination">TRIP GUIDE</div>
+        <h1 id="title">여행 가이드</h1>
+        <div class="hero-meta" id="hero-meta"></div>
+      </div>
+      <div class="hero-actions">
+        <select class="lang-select" id="lang-select" aria-label="언어 선택 / Language">
+          <option value="ko">🇰🇷 한국어</option>
+          <option value="en">🇺🇸 English</option>
+          <option value="zh">🇹🇼 中文</option>
+          <option value="th">🇹🇭 ไทย</option>
+        </select>
+        <button class="theme-toggle" id="theme-toggle" aria-label="화면 모드 전환" title="밝음/어두움 모드">🌙</button>
+        <button class="share-btn" id="share-btn" aria-label="공유">↗</button>
+      </div>
+    </div>
+    <div class="plan-switch" id="plan-switch" hidden></div>
+  </header>
+  <main id="main"><div id="content"></div></main>
+  <nav class="bottom-nav" id="bottom-nav">
+    <button class="nav-btn active" data-tab="sch"><span class="ico">🗓️</span><span id="nav-sch-label">일정</span></button>
+    <button class="nav-btn" data-tab="chk"><span class="ico">✅</span><span id="nav-chk-label">준비물</span></button>
+    <button class="nav-btn" data-tab="budget"><span class="ico">💳</span><span id="nav-budget-label">예산</span></button>
+    <button class="nav-btn" data-tab="info"><span class="ico">ℹ️</span><span id="nav-info-label">정보</span></button>
+  </nav>
+  <div class="toast" id="toast"></div>
+</div>
+<script type="application/json" id="trip-data">
+{
+  "version": 2,
+  "id": "mini_bangkok_20261226_20270102",
+  "title": "MINI · 방콕 연말연시 일정",
+  "destination": "방콕 (수완나품 · 리버클럽 · 콘래드 · 파라곤)",
+  "startDate": "2026-12-26",
+  "endDate": "2027-01-02",
+  "theme": "forest",
+  "currency": "THB",
+  "useMulti": false,
+  "planA": "",
+  "planB": "",
+  "planC": "",
+  "tips": [
+    {
+      "id": "tip_bkk_1",
+      "text": "12/26~1/2 방콕 일정표 기반 구성입니다. 와퍼(12/26~28), 동현(12/29), 민기(12/30), 기모(1/1~2) 등 동행·방문 인원 및 숙소(IBIS → Conrad → Easy Plenet → At EASE) 이동 동선을 반영했습니다."
+    },
+    {
+      "id": "tip_bkk_2",
+      "text": "표에 '?'로 표기된 시간이나 장소(Horn Party, Cake Party, 12/30 저녁, 12/31 마사지, 1/1 점심 및 숙소 등)는 현장 조율 및 추후 확정 대상입니다."
+    },
+    {
+      "id": "tip_bkk_3",
+      "text": "Work 표시(O)가 된 공연·파티 일정은 시간과 현장 콜타임·리허설 변동 가능성을 고려해 여유 있게 움직이세요."
+    }
+  ],
+  "days": [
+    {
+      "id": "d1",
+      "date": "2026-12-26",
+      "title": "방콕 입국 · BIB Bangkok 저녁",
+      "note": "숙소: IBIS. 13:05 Erick 도착, 13:30 Mini 도착 후 19:00 BIB Bangkok 저녁.",
+      "eventsA": [
+        {
+          "id": "d1_e1",
+          "time": "13:05",
+          "title": "수완나품 공항 도착 · Erick",
+          "desc": "동행 Erick 수완나품 공항(Suvarnabhumi) 도착. 입국 및 이동 동선 조율.",
+          "type": "fly",
+          "icon": "✈️",
+          "map": "Suvarnabhumi Airport",
+          "transport": "수완나품 공항",
+          "cost": "",
+          "link": "",
+          "note": "참여: Erick",
+          "isCommon": false
+        },
+        {
+          "id": "d1_e2",
+          "time": "13:30",
+          "title": "수완나품 공항 도착 · Mini",
+          "desc": "Mini 수완나품 공항(Suvarnabhumi) 도착. IBIS 숙소 이동 및 체크인.",
+          "type": "fly",
+          "icon": "✈️",
+          "map": "Suvarnabhumi Airport",
+          "transport": "공항 → IBIS 이동",
+          "cost": "",
+          "link": "",
+          "note": "참여: Mini · 숙소: IBIS",
+          "isCommon": false
+        },
+        {
+          "id": "d1_e3",
+          "time": "19:00",
+          "title": "저녁 · BIB Bangkok",
+          "desc": "BIB Bangkok에서 첫날 저녁 식사.",
+          "type": "food",
+          "icon": "🍽️",
+          "map": "BIB Bangkok",
+          "transport": "방콕 시내 이동",
+          "cost": "",
+          "link": "",
+          "note": "참여: Erick, Mini",
+          "isCommon": false
+        }
+      ],
+      "eventsB": [],
+      "eventsC": []
+    },
+    {
+      "id": "d2",
+      "date": "2026-12-27",
+      "title": "리허설 · Chan Hoe BDP · Horn Party",
+      "note": "숙소: IBIS. The River Club 리허설 및 Chan Hoe BDP, 이후 Horn Club 일정.",
+      "eventsA": [
+        {
+          "id": "d2_e1",
+          "time": "15:00",
+          "title": "리허설 · The River Club",
+          "desc": "The River Club 공연/행사 리허설 진행.",
+          "type": "work",
+          "icon": "🎭",
+          "map": "The River Club Bangkok",
+          "transport": "The River Club",
+          "cost": "",
+          "link": "",
+          "note": "Work (O) · 참여: Erick, Mini",
+          "isCommon": false
+        },
+        {
+          "id": "d2_e2",
+          "time": "18:00~23:00",
+          "title": "Chan Hoe BDP · The River Club",
+          "desc": "18:00~23:00 The River Club Chan Hoe BDP 일정.",
+          "type": "work",
+          "icon": "🎉",
+          "map": "The River Club Bangkok",
+          "transport": "The River Club",
+          "cost": "",
+          "link": "",
+          "note": "Work (O) · 참여: Erick, Mini",
+          "isCommon": false
+        },
+        {
+          "id": "d2_e3",
+          "time": "시간 미정 (?)",
+          "title": "Horn Party · Horn Club",
+          "desc": "Horn Club Horn Party 일정 (시간 미정, 현장 확인).",
+          "type": "work",
+          "icon": "🎶",
+          "map": "Horn Club Bangkok",
+          "transport": "Horn Club",
+          "cost": "",
+          "link": "",
+          "note": "Work (O) · 참여: Erick · 시간 ?",
+          "isCommon": false
+        }
+      ],
+      "eventsB": [],
+      "eventsC": []
+    },
+    {
+      "id": "d3",
+      "date": "2026-12-28",
+      "title": "Conrad 이동 · GSPOT · Horn Party",
+      "note": "숙소: Conrad. 저녁 Mustache Bangkok GSPOT 및 Horn Club 일정.",
+      "eventsA": [
+        {
+          "id": "d3_e1",
+          "time": "20:00~",
+          "title": "GSPOT · Mustache Bangkok",
+          "desc": "20:00~ Mustache Bangkok GSPOT 일정.",
+          "type": "work",
+          "icon": "🎧",
+          "map": "Mustache Bangkok",
+          "transport": "숙소: Conrad",
+          "cost": "",
+          "link": "",
+          "note": "Work (O) · 참여: Erick",
+          "isCommon": false
+        },
+        {
+          "id": "d3_e2",
+          "time": "시간 미정 (?)",
+          "title": "Horn Party · Horn Club",
+          "desc": "Horn Club Horn Party 일정 (시간 미정, 현장 확인).",
+          "type": "work",
+          "icon": "🎶",
+          "map": "Horn Club Bangkok",
+          "transport": "Horn Club",
+          "cost": "",
+          "link": "",
+          "note": "Work (O) · 참여: Mini · 시간 ?",
+          "isCommon": false
+        }
+      ],
+      "eventsB": [],
+      "eventsC": []
+    },
+    {
+      "id": "d4",
+      "date": "2026-12-29",
+      "title": "동현 합류 · Jimmy 도착 · Cake Party",
+      "note": "숙소: Conrad. 16:30 Jimmy 수완나품 도착, Cake Party 일정.",
+      "eventsA": [
+        {
+          "id": "d4_e1",
+          "time": "16:30",
+          "title": "수완나품 공항 도착 · Jimmy",
+          "desc": "Jimmy 수완나품 공항(Suvarnabhumi) 도착.",
+          "type": "fly",
+          "icon": "✈️",
+          "map": "Suvarnabhumi Airport",
+          "transport": "수완나품 공항",
+          "cost": "",
+          "link": "",
+          "note": "참여: Jimmy · 숙소: Conrad",
+          "isCommon": false
+        },
+        {
+          "id": "d4_e2",
+          "time": "시간 미정 (?)",
+          "title": "Cake Party · Cake",
+          "desc": "Cake에서 Cake Party 진행 (시간 미정).",
+          "type": "work",
+          "icon": "🎂",
+          "map": "Cake Bangkok",
+          "transport": "",
+          "cost": "",
+          "link": "",
+          "note": "Work (O) · 참여: Mini · 시간 ?",
+          "isCommon": false
+        }
+      ],
+      "eventsB": [],
+      "eventsC": []
+    },
+    {
+      "id": "d5",
+      "date": "2026-12-30",
+      "title": "민기 합류 · 사톤 점심 · 마사지 & 쇼핑 · Cake Party",
+      "note": "숙소: Easy Plenet. 12:00 Fran's Sathorn 점심 이후 마사지, 쇼핑, 저녁, Cake Party.",
+      "eventsA": [
+        {
+          "id": "d5_e1",
+          "time": "12:00",
+          "title": "점심 · Fran's Sathorn",
+          "desc": "Fran's Sathorn에서 점심 식사.",
+          "type": "food",
+          "icon": "🥗",
+          "map": "Fran's Sathorn Bangkok",
+          "transport": "숙소: Easy Plenet",
+          "cost": "",
+          "link": "",
+          "note": "참여: Jimmy, Mini, Tum",
+          "isCommon": false
+        },
+        {
+          "id": "d5_e2",
+          "time": "오후",
+          "title": "마사지",
+          "desc": "오후 마사지 타임 (세부 시간·장소 추후 확정).",
+          "type": "relax",
+          "icon": "💆",
+          "map": "Bangkok",
+          "transport": "",
+          "cost": "",
+          "link": "",
+          "note": "시간·장소 미정",
+          "isCommon": false
+        },
+        {
+          "id": "d5_e3",
+          "time": "오후",
+          "title": "쇼핑",
+          "desc": "방콕 시내 쇼핑 일정 (세부 시간·장소 추후 확정).",
+          "type": "shop",
+          "icon": "🛍️",
+          "map": "Bangkok",
+          "transport": "",
+          "cost": "",
+          "link": "",
+          "note": "시간·장소 미정",
+          "isCommon": false
+        },
+        {
+          "id": "d5_e4",
+          "time": "저녁 (?)",
+          "title": "저녁 식사",
+          "desc": "저녁 식사 일정 (장소 '?' 추후 확정).",
+          "type": "food",
+          "icon": "🍽️",
+          "map": "Bangkok",
+          "transport": "",
+          "cost": "",
+          "link": "",
+          "note": "장소 미정 (?)",
+          "isCommon": false
+        },
+        {
+          "id": "d5_e5",
+          "time": "시간 미정 (?)",
+          "title": "Cake Party · Cake",
+          "desc": "Cake에서 Cake Party 진행 (시간 미정).",
+          "type": "work",
+          "icon": "🎂",
+          "map": "Cake Bangkok",
+          "transport": "",
+          "cost": "",
+          "link": "",
+          "note": "Work (O) · 참여: Mini · 시간 ?",
+          "isCommon": false
+        }
+      ],
+      "eventsB": [],
+      "eventsC": []
+    },
+    {
+      "id": "d6",
+      "date": "2026-12-31",
+      "title": "LayLao 점심 · 마사지 · S.H.E 저녁 · Paragon Hall",
+      "note": "숙소: At EASE. 연말 12/31 일정.",
+      "eventsA": [
+        {
+          "id": "d6_e1",
+          "time": "12:00",
+          "title": "점심 · LayLao",
+          "desc": "LayLao에서 점심 식사.",
+          "type": "food",
+          "icon": "🍲",
+          "map": "LayLao Bangkok",
+          "transport": "숙소: At EASE",
+          "cost": "",
+          "link": "",
+          "note": "",
+          "isCommon": false
+        },
+        {
+          "id": "d6_e2",
+          "time": "16:00",
+          "title": "마사지 이동",
+          "desc": "16:00 마사지 일정 (장소 '?' 추후 확정).",
+          "type": "relax",
+          "icon": "💆",
+          "map": "Bangkok",
+          "transport": "",
+          "cost": "",
+          "link": "",
+          "note": "장소 미정 (?)",
+          "isCommon": false
+        },
+        {
+          "id": "d6_e3",
+          "time": "19:00",
+          "title": "S.H.E 저녁 · Sara Janes",
+          "desc": "19:00 Sara Janes에서 S.H.E 저녁 식사.",
+          "type": "food",
+          "icon": "🥂",
+          "map": "Sara Janes Bangkok",
+          "transport": "",
+          "cost": "",
+          "link": "",
+          "note": "참여: Erick, Steve Jimmy, Mini",
+          "isCommon": false
+        },
+        {
+          "id": "d6_e4",
+          "time": "~22:00",
+          "title": "파티 이동 · Paragon Hall",
+          "desc": "22:00까지 Paragon Hall 파티 일정.",
+          "type": "party",
+          "icon": "🎊",
+          "map": "Paragon Hall Bangkok",
+          "transport": "Paragon Hall",
+          "cost": "",
+          "link": "",
+          "note": "참여: Erick, Jimmy, Mini",
+          "isCommon": false
+        }
+      ],
+      "eventsB": [],
+      "eventsC": []
+    },
+    {
+      "id": "d7",
+      "date": "2027-01-01",
+      "title": "기모 합류 · 쇼핑 & 마사지 · Tigg 저녁 파티",
+      "note": "숙소 미정 (?). 새해 첫날 1/1 일정.",
+      "eventsA": [
+        {
+          "id": "d7_e1",
+          "time": "12:00",
+          "title": "점심 식사",
+          "desc": "12:00 점심 식사 (장소 '?' 추후 확정).",
+          "type": "food",
+          "icon": "🍜",
+          "map": "Bangkok",
+          "transport": "",
+          "cost": "",
+          "link": "",
+          "note": "장소 미정 (?)",
+          "isCommon": false
+        },
+        {
+          "id": "d7_e2",
+          "time": "오후",
+          "title": "쇼핑 이동",
+          "desc": "오후 쇼핑 일정 (장소 추후 확정).",
+          "type": "shop",
+          "icon": "🛍️",
+          "map": "Bangkok",
+          "transport": "",
+          "cost": "",
+          "link": "",
+          "note": "",
+          "isCommon": false
+        },
+        {
+          "id": "d7_e3",
+          "time": "오후",
+          "title": "마사지 이동",
+          "desc": "오후 마사지 일정 (장소 추후 확정).",
+          "type": "relax",
+          "icon": "💆",
+          "map": "Bangkok",
+          "transport": "",
+          "cost": "",
+          "link": "",
+          "note": "",
+          "isCommon": false
+        },
+        {
+          "id": "d7_e4",
+          "time": "18:00",
+          "title": "Tigg 저녁 파티",
+          "desc": "18:00 Tigg 저녁 파티 진행.",
+          "type": "party",
+          "icon": "🥳",
+          "map": "Bangkok",
+          "transport": "",
+          "cost": "",
+          "link": "",
+          "note": "참여: Erick, Jimmy, Mini",
+          "isCommon": false
+        }
+      ],
+      "eventsB": [],
+      "eventsC": []
+    },
+    {
+      "id": "d8",
+      "date": "2027-01-02",
+      "title": "점심 · 저녁 · Mini 서울 귀국",
+      "note": "Mini 23:25 수완나품 출발 서울 귀국.",
+      "eventsA": [
+        {
+          "id": "d8_e1",
+          "time": "12:00",
+          "title": "점심 식사",
+          "desc": "12:00 점심 식사.",
+          "type": "food",
+          "icon": "🍽️",
+          "map": "Bangkok",
+          "transport": "",
+          "cost": "",
+          "link": "",
+          "note": "",
+          "isCommon": false
+        },
+        {
+          "id": "d8_e2",
+          "time": "18:00",
+          "title": "저녁 식사",
+          "desc": "18:00 저녁 식사.",
+          "type": "food",
+          "icon": "🍽️",
+          "map": "Bangkok",
+          "transport": "",
+          "cost": "",
+          "link": "",
+          "note": "",
+          "isCommon": false
+        },
+        {
+          "id": "d8_e3",
+          "time": "23:25",
+          "title": "서울 귀국 · 수완나품 공항 출발",
+          "desc": "23:25 수완나품 공항(Suvarnabhumi) 출발, 서울로 귀국.",
+          "type": "fly",
+          "icon": "✈️",
+          "map": "Suvarnabhumi Airport",
+          "transport": "수완나품 공항",
+          "cost": "",
+          "link": "",
+          "note": "참여: Mini",
+          "isCommon": false
+        }
+      ],
+      "eventsB": [],
+      "eventsC": []
+    }
+  ],
+  "checks": [
+    { "id": "chk_passport", "text": "여권 (유효기간 6개월 이상 확인)", "category": "필수", "plans": ["A", "B", "C"] },
+    { "id": "chk_flight_hotel", "text": "항공권 및 숙소(IBIS, Conrad, Easy Plenet, At EASE) 예약 내역 오프라인 저장", "category": "필수", "plans": ["A", "B", "C"] },
+    { "id": "chk_thb", "text": "태국 바트(THB) 현금 및 해외결제 카드 준비", "category": "결제", "plans": ["A", "B", "C"] },
+    { "id": "chk_esim", "text": "태국 eSIM/로밍 및 Grab/Bolt 앱 설치·인증", "category": "통신/교통", "plans": ["A", "B", "C"] },
+    { "id": "chk_stage_gear", "text": "공연/파티(River Club, Horn Club, Cake, Paragon Hall) 의상·신발·소품", "category": "공연/의상", "plans": ["A", "B", "C"] },
+    { "id": "chk_charger", "text": "충전기·케이블·멀티어댑터·기내 보조배터리", "category": "전자기기", "plans": ["A", "B", "C"] },
+    { "id": "chk_meds", "text": "상비약·소화제·진통제·프로틴/영양제", "category": "건강", "plans": ["A", "B", "C"] },
+    { "id": "chk_clothes", "text": "방콕 날씨 맞춤 반팔·반바지·가벼운 겉옷·수영복/속옷", "category": "의류", "plans": ["A", "B", "C"] }
+  ],
+  "budgets": [
+    { "id": "b_food_1", "label": "12/26 BIB Bangkok 저녁 예산", "category": "식비", "amount": 0, "paid": false },
+    { "id": "b_food_2", "label": "12/30 Fran's Sathorn 점심 예산", "category": "식비", "amount": 0, "paid": false },
+    { "id": "b_food_3", "label": "12/31 LayLao 점심 & Sara Janes 저녁 예산", "category": "식비", "amount": 0, "paid": false },
+    { "id": "b_massage", "label": "마사지(12/30, 12/31, 1/1) 예산", "category": "액티비티", "amount": 0, "paid": false },
+    { "id": "b_shop", "label": "쇼핑(12/30, 1/1) 예산", "category": "쇼핑", "amount": 0, "paid": false },
+    { "id": "b_trans", "label": "방콕 시내 이동·공항 픽업/샌딩 예산", "category": "교통", "amount": 0, "paid": false }
+  ],
+  "infos": [
+    { "id": "inf_bkk_map", "label": "방콕 지도 열기", "val": "Bangkok, Thailand", "type": "map", "category": "위치" },
+    { "id": "inf_bkk_copy", "label": "방콕 텍스트 복사", "val": "Bangkok, Thailand", "type": "copy", "category": "위치" },
+    { "id": "inf_river_map", "label": "The River Club 위치", "val": "The River Club Bangkok", "type": "map", "category": "공연/행사" },
+    { "id": "inf_paragon_map", "label": "Paragon Hall 위치", "val": "Paragon Hall Bangkok", "type": "map", "category": "공연/행사" },
+    { "id": "inf_papago", "label": "Papago 번역기 · 한국어↔태국어", "val": "https://papago.naver.com/?sk=ko&tk=th", "type": "link", "category": "번역" },
+    { "id": "inf_police", "label": "태국 관광경찰 긴급전화", "val": "1155", "type": "tel", "category": "긴급" },
+    { "id": "inf_embassy", "label": "주태국 대한민국 대사관", "val": "+66-2-247-7537", "type": "tel", "category": "긴급" }
+  ]
+}
+</script>
+<script>
+(() => {
+  const $ = (s, el=document) => el.querySelector(s);
+  const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+  const esc = (v='') => String(v).replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+  const uid = () => 'id_' + Math.random().toString(36).slice(2,10);
+  let data = null;
+  const state = {tab:'sch', day:0, mode:'A', lang:'ko', checks:{}, done:{}, budgetPaid:{}};
+  const APPEARANCE_KEY = 'tripv2_appearance';
+  let appearance = 'light';
+
+  const TRANSLATIONS = {
+    en: {
+      "_top": {"title": "MINI · Bangkok New Year Trip", "destination": "Bangkok (Suvarnabhumi · River Club · Conrad · Paragon)"},
+      "tip_bkk_1": {"text": "Schedule for Dec 26 – Jan 2 in Bangkok, including companions/visitors and hotel moves (IBIS → Conrad → Easy Plenet → At EASE)."},
+      "tip_bkk_2": {"text": "Items marked with '?' (Horn Party, Cake Party, Dec 30 Dinner, Dec 31 Massage, Jan 1 Lunch & Hotel) are TBD and subject to on-site confirmation."},
+      "tip_bkk_3": {"text": "For events marked Work (O), please allow extra buffer time for call times and rehearsal schedule changes."},
+      "d1": {"title": "Arrival in Bangkok · BIB Bangkok Dinner", "note": "Hotel: IBIS. 13:05 Erick arrives, 13:30 Mini arrives, 19:00 Dinner at BIB Bangkok."},
+      "d1_e1": {"title": "Arrive at Suvarnabhumi · Erick", "desc": "Erick arrives at Suvarnabhumi Airport. Coordinate immigration and transfer.", "transport": "Suvarnabhumi Airport", "note": "Who: Erick"},
+      "d1_e2": {"title": "Arrive at Suvarnabhumi · Mini", "desc": "Mini arrives at Suvarnabhumi Airport. Transfer to IBIS and check in.", "transport": "Airport → IBIS", "note": "Who: Mini · Hotel: IBIS"},
+      "d1_e3": {"title": "Dinner · BIB Bangkok", "desc": "First night dinner at BIB Bangkok.", "transport": "Bangkok City", "note": "Who: Erick, Mini"},
+      "d2": {"title": "Rehearsal · Chan Hoe BDP · Horn Party", "note": "Hotel: IBIS. Rehearsal & Chan Hoe BDP at The River Club, followed by Horn Club."},
+      "d2_e1": {"title": "Rehearsal · The River Club", "desc": "Event/show rehearsal at The River Club.", "note": "Work (O) · Who: Erick, Mini"},
+      "d2_e2": {"title": "Chan Hoe BDP · The River Club", "desc": "18:00~23:00 Chan Hoe BDP at The River Club.", "note": "Work (O) · Who: Erick, Mini"},
+      "d2_e3": {"time": "TBD (?)", "title": "Horn Party · Horn Club", "desc": "Horn Party at Horn Club (Time TBD, check on-site).", "note": "Work (O) · Who: Erick · Time ?"},
+      "d3": {"title": "Move to Conrad · GSPOT · Horn Party", "note": "Hotel: Conrad. Evening GSPOT at Mustache Bangkok and Horn Club."},
+      "d3_e1": {"title": "GSPOT · Mustache Bangkok", "desc": "20:00~ GSPOT event at Mustache Bangkok.", "transport": "Hotel: Conrad", "note": "Work (O) · Who: Erick"},
+      "d3_e2": {"time": "TBD (?)", "title": "Horn Party · Horn Club", "desc": "Horn Party at Horn Club (Time TBD, check on-site).", "note": "Work (O) · Who: Mini · Time ?"},
+      "d4": {"title": "Donghyun Joins · Jimmy Arrives · Cake Party", "note": "Hotel: Conrad. 16:30 Jimmy arrives at Suvarnabhumi, Cake Party."},
+      "d4_e1": {"title": "Arrive at Suvarnabhumi · Jimmy", "desc": "Jimmy arrives at Suvarnabhumi Airport.", "transport": "Suvarnabhumi Airport", "note": "Who: Jimmy · Hotel: Conrad"},
+      "d4_e2": {"time": "TBD (?)", "title": "Cake Party · Cake", "desc": "Cake Party at Cake (Time TBD).", "note": "Work (O) · Who: Mini · Time ?"},
+      "d5": {"title": "Minki Joins · Sathorn Lunch · Massage & Shopping · Cake Party", "note": "Hotel: Easy Plenet. 12:00 Lunch at Fran's Sathorn, followed by Massage, Shopping, Dinner, Cake Party."},
+      "d5_e1": {"title": "Lunch · Fran's Sathorn", "desc": "Lunch at Fran's Sathorn.", "transport": "Hotel: Easy Plenet", "note": "Who: Jimmy, Mini, Tum"},
+      "d5_e2": {"time": "PM", "title": "Massage", "desc": "Afternoon massage session (Time & place TBD).", "note": "Time & place TBD"},
+      "d5_e3": {"time": "PM", "title": "Shopping", "desc": "Afternoon shopping in Bangkok (Time & place TBD).", "note": "Time & place TBD"},
+      "d5_e4": {"time": "Dinner (?)", "title": "Dinner", "desc": "Dinner (Place '?' TBD).", "note": "Place TBD (?)"},
+      "d5_e5": {"time": "TBD (?)", "title": "Cake Party · Cake", "desc": "Cake Party at Cake (Time TBD).", "note": "Work (O) · Who: Mini · Time ?"},
+      "d6": {"title": "LayLao Lunch · Massage · S.H.E Dinner · Paragon Hall", "note": "Hotel: At EASE. New Year's Eve Dec 31 schedule."},
+      "d6_e1": {"title": "Lunch · LayLao", "desc": "Lunch at LayLao.", "transport": "Hotel: At EASE"},
+      "d6_e2": {"title": "Go to Massage", "desc": "16:00 Massage session (Place '?' TBD).", "note": "Place TBD (?)"},
+      "d6_e3": {"title": "S.H.E Dinner · Sara Janes", "desc": "19:00 S.H.E Dinner at Sara Janes.", "note": "Who: Erick, Steve Jimmy, Mini"},
+      "d6_e4": {"time": "until 22:00", "title": "Go to Party · Paragon Hall", "desc": "Party at Paragon Hall until 22:00.", "note": "Who: Erick, Jimmy, Mini"},
+      "d7": {"title": "Gimo Joins · Shopping & Massage · Tigg Dinner Party", "note": "Hotel TBD (?). New Year's Day Jan 1 schedule."},
+      "d7_e1": {"title": "Lunch", "desc": "12:00 Lunch (Place '?' TBD).", "note": "Place TBD (?)"},
+      "d7_e2": {"time": "PM", "title": "Go to Shopping", "desc": "Afternoon shopping (Place TBD)."},
+      "d7_e3": {"time": "PM", "title": "Go to Massage", "desc": "Afternoon massage (Place TBD)."},
+      "d7_e4": {"title": "Tigg Dinner Party", "desc": "18:00 Tigg Dinner Party.", "note": "Who: Erick, Jimmy, Mini"},
+      "d8": {"title": "Lunch · Dinner · Mini Flies Back to Seoul", "note": "Mini departs Suvarnabhumi at 23:25 for Seoul."},
+      "d8_e1": {"title": "Lunch", "desc": "12:00 Lunch."},
+      "d8_e2": {"title": "Dinner", "desc": "18:00 Dinner."},
+      "d8_e3": {"title": "Go Back to Seoul · Depart Suvarnabhumi", "desc": "23:25 Depart Suvarnabhumi Airport for Seoul.", "transport": "Suvarnabhumi Airport", "note": "Who: Mini"},
+      "chk_passport": {"text": "Passport (valid for 6+ months)", "category": "Essential"},
+      "chk_flight_hotel": {"text": "Offline copies of flights & hotels (IBIS, Conrad, Easy Plenet, At EASE)", "category": "Essential"},
+      "chk_thb": {"text": "Thai Baht (THB) cash & international cards", "category": "Payment"},
+      "chk_esim": {"text": "Thailand eSIM/roaming & Grab/Bolt apps", "category": "Data/Transit"},
+      "chk_stage_gear": {"text": "Outfits, shoes & props for shows/parties (River Club, Horn Club, Cake, Paragon Hall)", "category": "Show/Outfits"},
+      "chk_charger": {"text": "Chargers, cables, travel adapter & carry-on power bank", "category": "Electronics"},
+      "chk_meds": {"text": "Personal meds, painkillers, digestive medicine & supplements", "category": "Health"},
+      "chk_clothes": {"text": "Summer clothes, light jacket, swimwear & underwear for Bangkok", "category": "Clothing"},
+      "b_food_1": {"label": "Dec 26 BIB Bangkok Dinner", "category": "Food"},
+      "b_food_2": {"label": "Dec 30 Fran's Sathorn Lunch", "category": "Food"},
+      "b_food_3": {"label": "Dec 31 LayLao Lunch & Sara Janes Dinner", "category": "Food"},
+      "b_massage": {"label": "Massage (Dec 30, Dec 31, Jan 1)", "category": "Activity"},
+      "b_shop": {"label": "Shopping (Dec 30, Jan 1)", "category": "Shopping"},
+      "b_trans": {"label": "City Transit & Airport Transfers", "category": "Transport"},
+      "inf_bkk_map": {"label": "Open Bangkok Map", "category": "Location"},
+      "inf_bkk_copy": {"label": "Copy Bangkok Location", "category": "Location"},
+      "inf_river_map": {"label": "The River Club Location", "category": "Venue"},
+      "inf_paragon_map": {"label": "Paragon Hall Location", "category": "Venue"},
+      "inf_papago": {"label": "Papago Translator · Korean↔Thai", "category": "Translate"},
+      "inf_police": {"label": "Thailand Tourist Police Hotline", "category": "Emergency"},
+      "inf_embassy": {"label": "Embassy of the Republic of Korea in Thailand", "category": "Emergency"}
+    },
+    zh: {
+      "_top": {"title": "MINI · 曼谷跨年行程", "destination": "曼谷 (素万那普 · River Club · 康莱德 · 暹罗百丽宫)"},
+      "tip_bkk_1": {"text": "12/26~1/2 曼谷跨年行程表，包含同行/会合人员及酒店更换动线 (IBIS → Conrad → Easy Plenet → At EASE)。"},
+      "tip_bkk_2": {"text": "表中标注 '?' 的时间或地点（Horn Party、Cake Party、12/30晚餐、12/31按摩、1/1午餐及酒店等）将于现场协调确认。"},
+      "tip_bkk_3": {"text": "标注 Work (O) 的演出与派对行程请预留充足时间，以应对现场集合与彩排时间调整。"},
+      "d1": {"title": "抵达曼谷 · BIB Bangkok 晚餐", "note": "酒店: IBIS。13:05 Erick 抵达，13:30 Mini 抵达，19:00 BIB Bangkok 晚餐。"},
+      "d1_e1": {"title": "抵达素万那普机场 · Erick", "desc": "同行 Erick 抵达素万那普机场 (Suvarnabhumi)，办理入境与接驳。", "transport": "素万那普机场", "note": "人员: Erick"},
+      "d1_e2": {"title": "抵达素万那普机场 · Mini", "desc": "Mini 抵达素万那普机场 (Suvarnabhumi)，前往 IBIS 酒店办理入住。", "transport": "机场 → IBIS", "note": "人员: Mini · 酒店: IBIS"},
+      "d1_e3": {"title": "晚餐 · BIB Bangkok", "desc": "第一晚在 BIB Bangkok 享用晚餐。", "transport": "曼谷市区", "note": "人员: Erick, Mini"},
+      "d2": {"title": "彩排 · Chan Hoe BDP · Horn Party", "note": "酒店: IBIS。The River Club 彩排与 Chan Hoe BDP，随后前往 Horn Club。"},
+      "d2_e1": {"title": "彩排 · The River Club", "desc": "在 The River Club 进行活动/演出彩排。", "note": "Work (O) · 人员: Erick, Mini"},
+      "d2_e2": {"title": "Chan Hoe BDP · The River Club", "desc": "18:00~23:00 The River Club Chan Hoe BDP 活动。", "note": "Work (O) · 人员: Erick, Mini"},
+      "d2_e3": {"time": "时间待定 (?)", "title": "Horn Party · Horn Club", "desc": "Horn Club 举办 Horn Party（时间待定，现场确认）。", "note": "Work (O) · 人员: Erick · 时间 ?"},
+      "d3": {"title": "更换至 Conrad · GSPOT · Horn Party", "note": "酒店: Conrad。晚间 Mustache Bangkok GSPOT 及 Horn Club 行程。"},
+      "d3_e1": {"title": "GSPOT · Mustache Bangkok", "desc": "20:00~ Mustache Bangkok GSPOT 活动。", "transport": "酒店: Conrad", "note": "Work (O) · 人员: Erick"},
+      "d3_e2": {"time": "时间待定 (?)", "title": "Horn Party · Horn Club", "desc": "Horn Club 举办 Horn Party（时间待定，现场确认）。", "note": "Work (O) · 人员: Mini · 时间 ?"},
+      "d4": {"title": "东贤会合 · Jimmy 抵达 · Cake Party", "note": "酒店: Conrad。16:30 Jimmy 抵达素万那普机场，Cake Party 行程。"},
+      "d4_e1": {"title": "抵达素万那普机场 · Jimmy", "desc": "Jimmy 抵达素万那普机场 (Suvarnabhumi)。", "transport": "素万那普机场", "note": "人员: Jimmy · 酒店: Conrad"},
+      "d4_e2": {"time": "时间待定 (?)", "title": "Cake Party · Cake", "desc": "在 Cake 举办 Cake Party（时间待定）。", "note": "Work (O) · 人员: Mini · 时间 ?"},
+      "d5": {"title": "民基会合 · 沙吞午餐 · 按摩购物 · Cake Party", "note": "酒店: Easy Plenet。12:00 Fran's Sathorn 午餐后安排按摩、购物、晚餐及 Cake Party。"},
+      "d5_e1": {"title": "午餐 · Fran's Sathorn", "desc": "在 Fran's Sathorn 享用午餐。", "transport": "酒店: Easy Plenet", "note": "人员: Jimmy, Mini, Tum"},
+      "d5_e2": {"time": "下午", "title": "按摩", "desc": "下午按摩放松（具体时间与地点待定）。", "note": "时间与地点待定"},
+      "d5_e3": {"time": "下午", "title": "购物", "desc": "曼谷市区购物行程（具体时间与地点待定）。", "note": "时间与地点待定"},
+      "d5_e4": {"time": "晚餐 (?)", "title": "晚餐", "desc": "晚餐行程（地点 '?' 待定）。", "note": "地点待定 (?)"},
+      "d5_e5": {"time": "时间待定 (?)", "title": "Cake Party · Cake", "desc": "在 Cake 举办 Cake Party（时间待定）。", "note": "Work (O) · 人员: Mini · 时间 ?"},
+      "d6": {"title": "LayLao 午餐 · 按摩 · S.H.E 晚餐 · Paragon Hall", "note": "酒店: At EASE。12/31 跨年夜行程。"},
+      "d6_e1": {"title": "午餐 · LayLao", "desc": "在 LayLao 享用午餐。", "transport": "酒店: At EASE"},
+      "d6_e2": {"title": "前往按摩", "desc": "16:00 按摩行程（地点 '?' 待定）。", "note": "地点待定 (?)"},
+      "d6_e3": {"title": "S.H.E 晚餐 · Sara Janes", "desc": "19:00 在 Sara Janes 享用 S.H.E 晚餐。", "note": "人员: Erick, Steve Jimmy, Mini"},
+      "d6_e4": {"time": "至 22:00", "title": "前往派对 · Paragon Hall", "desc": "Paragon Hall 跨年派对行程至 22:00。", "note": "人员: Erick, Jimmy, Mini"},
+      "d7": {"title": "基模会合 · 购物与按摩 · Tigg 晚宴派对", "note": "酒店待定 (?)。1/1 元旦行程。"},
+      "d7_e1": {"title": "午餐", "desc": "12:00 午餐（地点 '?' 待定）。", "note": "地点待定 (?)"},
+      "d7_e2": {"time": "下午", "title": "前往购物", "desc": "下午购物行程（地点待定）。"},
+      "d7_e3": {"time": "下午", "title": "前往按摩", "desc": "下午按摩行程（地点待定）。"},
+      "d7_e4": {"title": "Tigg 晚宴派对", "desc": "18:00 Tigg 晚宴派对。", "note": "人员: Erick, Jimmy, Mini"},
+      "d8": {"title": "午餐 · 晚餐 · Mini 返回首尔", "note": "Mini 23:25 从素万那普机场起飞返回首尔。"},
+      "d8_e1": {"title": "午餐", "desc": "12:00 午餐。"},
+      "d8_e2": {"title": "晚餐", "desc": "18:00 晚餐。"},
+      "d8_e3": {"title": "返回首尔 · 素万那普机场出发", "desc": "23:25 从素万那普机场 (Suvarnabhumi) 出发返回首尔。", "transport": "素万那普机场", "note": "人员: Mini"},
+      "chk_passport": {"text": "护照（确认有效期6个月以上）", "category": "必备"},
+      "chk_flight_hotel": {"text": "机票及酒店 (IBIS, Conrad, Easy Plenet, At EASE) 预订单离线保存", "category": "必备"},
+      "chk_thb": {"text": "泰铢 (THB) 现金及国际信用卡", "category": "支付"},
+      "chk_esim": {"text": "泰国 eSIM/漫游及 Grab/Bolt 打车软件", "category": "网络/交通"},
+      "chk_stage_gear": {"text": "演出/派对 (River Club, Horn Club, Cake, Paragon Hall) 服装、鞋子及配饰", "category": "演出/服装"},
+      "chk_charger": {"text": "充电器、数据线、转换插头及随身充电宝", "category": "电子设备"},
+      "chk_meds": {"text": "常备药、肠胃药、止痛药及蛋白粉/补剂", "category": "健康"},
+      "chk_clothes": {"text": "曼谷夏季短袖、短裤、薄外套及泳衣/内衣", "category": "衣物"},
+      "b_food_1": {"label": "12/26 BIB Bangkok 晚餐预算", "category": "餐饮"},
+      "b_food_2": {"label": "12/30 Fran's Sathorn 午餐预算", "category": "餐饮"},
+      "b_food_3": {"label": "12/31 LayLao 午餐 & Sara Janes 晚餐预算", "category": "餐饮"},
+      "b_massage": {"label": "按摩 (12/30, 12/31, 1/1) 预算", "category": "休闲"},
+      "b_shop": {"label": "购物 (12/30, 1/1) 预算", "category": "购物"},
+      "b_trans": {"label": "曼谷市区交通及机场接送预算", "category": "交通"},
+      "inf_bkk_map": {"label": "打开曼谷地图", "category": "位置"},
+      "inf_bkk_copy": {"label": "复制曼谷地址", "category": "位置"},
+      "inf_river_map": {"label": "The River Club 位置", "category": "演出/活动"},
+      "inf_paragon_map": {"label": "Paragon Hall 位置", "category": "演出/活动"},
+      "inf_papago": {"label": "Papago 翻译器 · 韩语↔泰语", "category": "翻译"},
+      "inf_police": {"label": "泰国旅游警察急救电话", "category": "紧急"},
+      "inf_embassy": {"label": "大韩民国驻泰国大使馆", "category": "紧急"}
+    },
+    th: {
+      "_top": {"title": "MINI · ตารางเที่ยวกรุงเทพฯ", "destination": "กรุงเทพฯ (สุวรรณภูมิ · ริเวอร์คลับ · คอนราด · พารากอน)"},
+      "tip_bkk_1": {"text": "อ้างอิงจากตาราง 26 ธ.ค. – 2 ม.ค. รวมผู้ร่วมเดินทาง/มาเยี่ยมและที่พัก (IBIS → Conrad → Easy Plenet → At EASE)"},
+      "tip_bkk_2": {"text": "รายการที่มีเครื่องหมาย '?' เรื่องเวลาหรือสถานที่ (Horn Party, Cake Party, มื้อเย็น 30 ธ.ค., นวด 31 ธ.ค., มื้อกลางวันและที่พัก 1 ม.ค.) รอยืนยันหน้างาน"},
+      "tip_bkk_3": {"text": "รายการที่ทำเครื่องหมาย Work (O) อาจมีการเปลี่ยนแปลงเวลาซ้อมหรือคิวงานหน้างาน"},
+      "d1": {"title": "เดินทางถึงกรุงเทพฯ · มื้อเย็น BIB Bangkok", "note": "ที่พัก: IBIS. 13:05 Erick ถึง, 13:30 Mini ถึง, 19:00 มื้อเย็นที่ BIB Bangkok"},
+      "d1_e1": {"title": "ถึงสนามบินสุวรรณภูมิ · Erick", "desc": "Erick เดินทางถึงสนามบินสุวรรณภูมิ", "transport": "สนามบินสุวรรณภูมิ", "note": "ผู้ร่วม: Erick"},
+      "d1_e2": {"title": "ถึงสนามบินสุวรรณภูมิ · Mini", "desc": "Mini เดินทางถึงสนามบินสุวรรณภูมิ เดินทางเข้าที่พัก IBIS", "transport": "สนามบิน → IBIS", "note": "ผู้ร่วม: Mini · ที่พัก: IBIS"},
+      "d1_e3": {"title": "มื้อเย็น · BIB Bangkok", "desc": "รับประทานอาหารเย็นคืนแรกที่ BIB Bangkok", "transport": "ในเมืองกรุงเทพฯ", "note": "ผู้ร่วม: Erick, Mini"},
+      "d2": {"title": "ซ้อม · Chan Hoe BDP · Horn Party", "note": "ที่พัก: IBIS. ซ้อมและงาน Chan Hoe BDP ที่ The River Club ต่อด้วย Horn Club"},
+      "d2_e1": {"title": "ซ้อม · The River Club", "desc": "ซ้อมการแสดง/งานอีเวนต์ที่ The River Club", "note": "Work (O) · ผู้ร่วม: Erick, Mini"},
+      "d2_e2": {"title": "Chan Hoe BDP · The River Club", "desc": "18:00~23:00 งาน Chan Hoe BDP ที่ The River Club", "note": "Work (O) · ผู้ร่วม: Erick, Mini"},
+      "d2_e3": {"time": "ยังไม่ระบุเวลา (?)", "title": "Horn Party · Horn Club", "desc": "งาน Horn Party ที่ Horn Club (รอยืนยันเวลาหน้างาน)", "note": "Work (O) · ผู้ร่วม: Erick · เวลา ?"},
+      "d3": {"title": "ย้ายไป Conrad · GSPOT · Horn Party", "note": "ที่พัก: Conrad. ช่วงค่ำงาน GSPOT ที่ Mustache Bangkok และ Horn Club"},
+      "d3_e1": {"title": "GSPOT · Mustache Bangkok", "desc": "20:00~ งาน GSPOT ที่ Mustache Bangkok", "transport": "ที่พัก: Conrad", "note": "Work (O) · ผู้ร่วม: Erick"},
+      "d3_e2": {"time": "ยังไม่ระบุเวลา (?)", "title": "Horn Party · Horn Club", "desc": "งาน Horn Party ที่ Horn Club (รอยืนยันเวลาหน้างาน)", "note": "Work (O) · ผู้ร่วม: Mini · เวลา ?"},
+      "d4": {"title": "ดงฮยอนสมทบ · Jimmy ถึง · Cake Party", "note": "ที่พัก: Conrad. 16:30 Jimmy ถึงสุวรรณภูมิ และงาน Cake Party"},
+      "d4_e1": {"title": "ถึงสนามบินสุวรรณภูมิ · Jimmy", "desc": "Jimmy เดินทางถึงสนามบินสุวรรณภูมิ", "transport": "สนามบินสุวรรณภูมิ", "note": "ผู้ร่วม: Jimmy · ที่พัก: Conrad"},
+      "d4_e2": {"time": "ยังไม่ระบุเวลา (?)", "title": "Cake Party · Cake", "desc": "งาน Cake Party ที่ Cake (ยังไม่ระบุเวลา)", "note": "Work (O) · ผู้ร่วม: Mini · เวลา ?"},
+      "d5": {"title": "มินกิสมทบ · มื้อเที่ยงสาทร · นวด & ช้อปปิ้ง · Cake Party", "note": "ที่พัก: Easy Plenet. 12:00 มื้อเที่ยง Fran's Sathorn ต่อด้วยนวด ช้อปปิ้ง มื้อเย็น และ Cake Party"},
+      "d5_e1": {"title": "มื้อเที่ยง · Fran's Sathorn", "desc": "รับประทานอาหารกลางวันที่ Fran's Sathorn", "transport": "ที่พัก: Easy Plenet", "note": "ผู้ร่วม: Jimmy, Mini, Tum"},
+      "d5_e2": {"time": "ช่วงบ่าย", "title": "นวดผ่อนคลาย", "desc": "นวดช่วงบ่าย (รอยืนยันเวลาและสถานที่)", "note": "ยังไม่ระบุเวลา/สถานที่"},
+      "d5_e3": {"time": "ช่วงบ่าย", "title": "ช้อปปิ้ง", "desc": "ช้อปปิ้งในกรุงเทพฯ (รอยืนยันเวลาและสถานที่)", "note": "ยังไม่ระบุเวลา/สถานที่"},
+      "d5_e4": {"time": "มื้อเย็น (?)", "title": "มื้อเย็น", "desc": "รับประทานอาหารเย็น (สถานที่ '?' รอยืนยัน)", "note": "ยังไม่ระบุสถานที่ (?)"},
+      "d5_e5": {"time": "ยังไม่ระบุเวลา (?)", "title": "Cake Party · Cake", "desc": "งาน Cake Party ที่ Cake (ยังไม่ระบุเวลา)", "note": "Work (O) · ผู้ร่วม: Mini · เวลา ?"},
+      "d6": {"title": "มื้อเที่ยง LayLao · นวด · มื้อเย็น S.H.E · Paragon Hall", "note": "ที่พัก: At EASE. ตารางวันสิ้นปี 31 ธ.ค."},
+      "d6_e1": {"title": "มื้อเที่ยง · LayLao", "desc": "รับประทานอาหารกลางวันที่ LayLao", "transport": "ที่พัก: At EASE"},
+      "d6_e2": {"title": "ไปนวด", "desc": "16:00 นวดผ่อนคลาย (สถานที่ '?' รอยืนยัน)", "note": "ยังไม่ระบุสถานที่ (?)"},
+      "d6_e3": {"title": "มื้อเย็น S.H.E · Sara Janes", "desc": "19:00 มื้อเย็น S.H.E ที่ Sara Janes", "note": "ผู้ร่วม: Erick, Steve Jimmy, Mini"},
+      "d6_e4": {"time": "ถึง 22:00", "title": "ไปปาร์ตี้ · Paragon Hall", "desc": "ปาร์ตี้ที่ Paragon Hall ถึง 22:00", "note": "ผู้ร่วม: Erick, Jimmy, Mini"},
+      "d7": {"title": "กีโมสมทบ · ช้อปปิ้ง & นวด · ปาร์ตี้มื้อเย็น Tigg", "note": "ที่พักยังไม่ระบุ (?). ตารางวันปีใหม่ 1 ม.ค."},
+      "d7_e1": {"title": "มื้อเที่ยง", "desc": "12:00 มื้อเที่ยง (สถานที่ '?' รอยืนยัน)", "note": "ยังไม่ระบุสถานที่ (?)"},
+      "d7_e2": {"time": "ช่วงบ่าย", "title": "ไปช้อปปิ้ง", "desc": "ช้อปปิ้งช่วงบ่าย (รอยืนยันสถานที่)"},
+      "d7_e3": {"time": "ช่วงบ่าย", "title": "ไปนวด", "desc": "นวดช่วงบ่าย (รอยืนยันสถานที่)"},
+      "d7_e4": {"title": "ปาร์ตี้มื้อเย็น Tigg", "desc": "18:00 ปาร์ตี้มื้อเย็น Tigg", "note": "ผู้ร่วม: Erick, Jimmy, Mini"},
+      "d8": {"title": "มื้อเที่ยง · มื้อเย็น · Mini กลับโซล", "note": "Mini ออกเดินทางจากสุวรรณภูมิ 23:25 กลับโซล"},
+      "d8_e1": {"title": "มื้อเที่ยง", "desc": "12:00 รับประทานอาหารกลางวัน"},
+      "d8_e2": {"title": "มื้อเย็น", "desc": "18:00 รับประทานอาหารเย็น"},
+      "d8_e3": {"title": "กลับโซล · ออกจากสนามบินสุวรรณภูมิ", "desc": "23:25 ออกเดินทางจากสนามบินสุวรรณภูมิกลับโซล", "transport": "สนามบินสุวรรณภูมิ", "note": "ผู้ร่วม: Mini"},
+      "chk_passport": {"text": "หนังสือเดินทาง (อายุเหลือมากกว่า 6 เดือน)", "category": "จำเป็น"},
+      "chk_flight_hotel": {"text": "บันทึกตั๋วเครื่องบินและใบจองที่พัก (IBIS, Conrad, Easy Plenet, At EASE) แบบออฟไลน์", "category": "จำเป็น"},
+      "chk_thb": {"text": "เงินสดเงินบาท (THB) และบัตรเครดิต/เดบิต", "category": "การเงิน"},
+      "chk_esim": {"text": "eSIM/โรมมิ่ง และแอป Grab/Bolt", "category": "อินเทอร์เน็ต/เดินทาง"},
+      "chk_stage_gear": {"text": "ชุด รองเท้า และอุปกรณ์สำหรับงานแสดง/ปาร์ตี้ (River Club, Horn Club, Cake, Paragon Hall)", "category": "งานแสดง/ชุด"},
+      "chk_charger": {"text": "สายชาร์จ หัวแปลงปลั๊ก และพาวเวอร์แบงก์ (นำขึ้นเครื่อง)", "category": "อุปกรณ์ไฟฟ้า"},
+      "chk_meds": {"text": "ยาประจำตัว ยาแก้ปวด ยาช่วยย่อย และอาหารเสริม", "category": "สุขภาพ"},
+      "chk_clothes": {"text": "เสื้อผ้าหน้าร้อน เสื้อคลุมบางๆ ชุดว่ายน้ำ และชุดชั้นใน", "category": "เสื้อผ้า"},
+      "b_food_1": {"label": "มื้อเย็น BIB Bangkok (26 ธ.ค.)", "category": "อาหาร"},
+      "b_food_2": {"label": "มื้อเที่ยง Fran's Sathorn (30 ธ.ค.)", "category": "อาหาร"},
+      "b_food_3": {"label": "มื้อเที่ยง LayLao & มื้อเย็น Sara Janes (31 ธ.ค.)", "category": "อาหาร"},
+      "b_massage": {"label": "นวด (30 ธ.ค., 31 ธ.ค., 1 ม.ค.)", "category": "กิจกรรม"},
+      "b_shop": {"label": "ช้อปปิ้ง (30 ธ.ค., 1 ม.ค.)", "category": "ช้อปปิ้ง"},
+      "b_trans": {"label": "ค่าเดินทางในกรุงเทพฯ และรับ-ส่งสนามบิน", "category": "การเดินทาง"},
+      "inf_bkk_map": {"label": "เปิดแผนที่กรุงเทพฯ", "category": "สถานที่"},
+      "inf_bkk_copy": {"label": "คัดลอกชื่อสถานที่กรุงเทพฯ", "category": "สถานที่"},
+      "inf_river_map": {"label": "พิกัด The River Club", "category": "สถานที่จัดงาน"},
+      "inf_paragon_map": {"label": "พิกัด Paragon Hall", "category": "สถานที่จัดงาน"},
+      "inf_papago": {"label": "Papago แปลภาษา · เกาหลี↔ไทย", "category": "แปลภาษา"},
+      "inf_police": {"label": "สายด่วนตำรวจท่องเที่ยวไทย", "category": "ฉุกเฉิน"},
+      "inf_embassy": {"label": "สถานเอกอัครราชทูตสาธารณรัฐเกาหลีประจำประเทศไทย", "category": "ฉุกเฉิน"}
+    }
+  };
+
+  const UI_STRINGS = {
+    ko: {
+      nav_sch:'일정',nav_chk:'준비물',nav_budget:'예산',nav_info:'정보',
+      trip_points:'✦ 여행 포인트',today:'오늘',schedule:'일정',complete:'완료',
+      prev:'전날',next:'다음날',first_day:'첫날이에요',last_day:'마지막 날이에요',
+      common:'공통 일정',map:'지도',copy:'복사',link:'예약/링크',
+      time_unknown:'시간 미정',no_title:'제목 없음',no_plan:'이 플랜에는 일정이 없어요.',
+      no_schedule:'등록된 일정이 없어요.',items_check:'준비물 체크',
+      check_empty:'체크리스트가 비어 있어요.',budget_total:'예상 총액',paid:'결제 완료',
+      item:'항목',budget_empty:'예산 항목이 없어요.',quick:'여행 중 바로 쓰기',
+      info:'정보',call:'전화',view_map:'지도',view:'보기',open:'열기',info_empty:'등록된 정보가 없어요.',
+      trip_in_progress:'여행 중 ✨',depart_today:'오늘 출발 ✈️',days_suffix:'일',
+      dark_to:'어두움 모드로 전환',light_to:'밝음 모드로 전환',dark_mode:'어두움 모드',light_mode:'밝음 모드',
+      share:'공유',copied:'복사했어요',place_copied:'장소를 복사했어요',link_copied:'링크를 복사했어요',
+      cannot_open:'열 수 없는 링크예요',check_link:'링크 형식을 확인해 주세요',
+      call_confirm:'통화 연결할까요?'
+    },
+    en: {
+      nav_sch:'Schedule',nav_chk:'Checklist',nav_budget:'Budget',nav_info:'Info',
+      trip_points:'✦ Trip Highlights',today:'Today',schedule:'Events',complete:'Done',
+      prev:'Prev Day',next:'Next Day',first_day:'First Day',last_day:'Last Day',
+      common:'Shared',map:'Map',copy:'Copy',link:'Link',
+      time_unknown:'Time TBD',no_title:'Untitled',no_plan:'No events in this plan.',
+      no_schedule:'No schedule available.',items_check:'Packing Checklist',
+      check_empty:'Checklist is empty.',budget_total:'Estimated Total',paid:'Paid',
+      item:'Item',budget_empty:'No budget items.',quick:'Quick Actions',
+      info:'Info',call:'Call',view_map:'Map',view:'View',open:'Open',info_empty:'No info available.',
+      trip_in_progress:'On Trip ✨',depart_today:'Departing Today ✈️',days_suffix:' Days',
+      dark_to:'Switch to Dark Mode',light_to:'Switch to Light Mode',dark_mode:'Dark Mode',light_mode:'Light Mode',
+      share:'Share',copied:'Copied',place_copied:'Location copied',link_copied:'Link copied',
+      cannot_open:'Cannot open this link',check_link:'Please check the link format',
+      call_confirm:'Place a call?'
+    },
+    zh: {
+      nav_sch:'行程',nav_chk:'清单',nav_budget:'预算',nav_info:'信息',
+      trip_points:'✦ 行程要点',today:'今天',schedule:'日程',complete:'完成',
+      prev:'前一天',next:'后一天',first_day:'第一天',last_day:'最后一天',
+      common:'共同日程',map:'地图',copy:'复制',link:'链接',
+      time_unknown:'时间待定',no_title:'无标题',no_plan:'此方案暂无日程。',
+      no_schedule:'暂无已登记的行程。',items_check:'行李清单',
+      check_empty:'清单为空。',budget_total:'预计总额',paid:'已支付',
+      item:'项目',budget_empty:'暂无预算项目。',quick:'旅途常用',
+      info:'信息',call:'拨打',view_map:'地图',view:'查看',open:'打开',info_empty:'暂无信息。',
+      trip_in_progress:'旅行中 ✨',depart_today:'今日出发 ✈️',days_suffix:'天',
+      dark_to:'切换为深色模式',light_to:'切换为浅色模式',dark_mode:'深色模式',light_mode:'浅色模式',
+      share:'分享',copied:'已复制',place_copied:'已复制地点',link_copied:'已复制链接',
+      cannot_open:'无法打开此链接',check_link:'请检查链接格式',
+      call_confirm:'是否拨打电话？'
+    },
+    th: {
+      nav_sch:'ตาราง',nav_chk:'เช็กลิสต์',nav_budget:'งบประมาณ',nav_info:'ข้อมูล',
+      trip_points:'✦ ไฮไลต์ทริป',today:'วันนี้',schedule:'ตาราง',complete:'เสร็จสิ้น',
+      prev:'วันก่อนหน้า',next:'วันถัดไป',first_day:'วันแรก',last_day:'วันสุดท้าย',
+      common:'ตารางร่วม',map:'แผนที่',copy:'คัดลอก',link:'ลิงก์',
+      time_unknown:'ยังไม่ระบุเวลา',no_title:'ไม่มีชื่อ',no_plan:'ไม่มีรายการในแผนนี้',
+      no_schedule:'ยังไม่มีตาราง',items_check:'เช็กสิ่งของ',
+      check_empty:'ไม่มีรายการเช็ก',budget_total:'งบประมาณรวม',paid:'จ่ายแล้ว',
+      item:'รายการ',budget_empty:'ไม่มีรายการงบประมาณ',quick:'ใช้งานด่วน',
+      info:'ข้อมูล',call:'โทร',view_map:'แผนที่',view:'ดู',open:'เปิด',info_empty:'ไม่มีข้อมูล',
+      trip_in_progress:'กำลังเที่ยว ✨',depart_today:'ออกเดินทางวันนี้ ✈️',days_suffix:' วัน',
+      dark_to:'โหมดมืด',light_to:'โหมดสว่าง',dark_mode:'โหมดมืด',light_mode:'โหมดสว่าง',
+      share:'แชร์',copied:'คัดลอกแล้ว',place_copied:'คัดลอกสถานที่แล้ว',link_copied:'คัดลอกลิงก์แล้ว',
+      cannot_open:'ไม่สามารถเปิดลิงก์นี้ได้',check_link:'กรุณาตรวจสอบรูปแบบลิงก์',
+      call_confirm:'ต้องการโทรออกหรือไม่?'
+    }
+  };
+
+  function ui(key){
+    const dict = UI_STRINGS[state.lang] || UI_STRINGS.ko;
+    return dict[key] ?? UI_STRINGS.ko[key] ?? key;
+  }
+  function localize(obj, field){
+    if(!obj) return '';
+    const langDict = TRANSLATIONS[state.lang];
+    if(langDict && obj.id && langDict[obj.id] && langDict[obj.id][field] != null){
+      return langDict[obj.id][field];
+    }
+    return obj[field] ?? '';
+  }
+  function topText(field){
+    const langDict = TRANSLATIONS[state.lang];
+    if(langDict && langDict._top && langDict._top[field]){
+      return langDict._top[field];
+    }
+    return data?.[field] || '';
+  }
+
+  function loadAppearance(){
+    appearance = 'light';
+    try{ localStorage.removeItem(APPEARANCE_KEY); }catch(e){}
+  }
+  function applyAppearance(){
+    document.body.classList.toggle('dark-mode', appearance==='dark');
+    const btn=$('#theme-toggle');
+    if(btn){
+      btn.textContent = appearance==='dark' ? '☀️' : '🌙';
+      btn.setAttribute('aria-label', appearance==='dark' ? ui('light_to') : ui('dark_to'));
+      btn.title = appearance==='dark' ? ui('light_mode') : ui('dark_mode');
+    }
+    const meta=document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute('content', appearance==='dark' ? '#0f172a' : '#059669');
+  }
+  function toggleAppearance(){
+    appearance = appearance==='dark' ? 'light' : 'dark';
+    applyAppearance();
+  }
+
+  function normalize(raw){
+    raw = raw && typeof raw === 'object' ? raw : {};
+    const d = {
+      version:2, id:raw.id || ('legacy_' + (raw.title || 'trip')),
+      title:raw.title || '나만의 여행', destination:raw.destination || '',
+      startDate:raw.startDate || '', endDate:raw.endDate || '', theme:({blue:'sky',pink:'rose',green:'forest',purple:'violet',gray:'slate'}[raw.theme] || raw.theme || 'forest'),
+      currency:raw.currency || 'THB', useMulti:!!raw.useMulti,
+      planA:raw.planA || '', planB:raw.planB || '', planC:raw.planC || '',
+      tips:Array.isArray(raw.tips) ? raw.tips.map(x => typeof x === 'string' ? {id:uid(),text:x} : {id:x.id||uid(),text:x.text||''}) : [],
+      checks:Array.isArray(raw.checks) ? raw.checks : [], budgets:Array.isArray(raw.budgets) ? raw.budgets : [],
+      infos:Array.isArray(raw.infos) ? raw.infos : [], days:Array.isArray(raw.days) ? raw.days : []
+    };
+    d.checks = d.checks.map(c => ({id:c.id||uid(), text:c.text||'', category:c.category||'', plans:c.plans || (!c.type || c.type==='all' ? ['A','B','C'] : [c.type])}));
+    d.budgets = d.budgets.map(b => ({id:b.id||uid(),label:b.label||'',category:b.category||'',amount:Number(b.amount)||0,paid:!!b.paid}));
+    d.infos = d.infos.map(i => ({id:i.id||uid(),label:i.label||'',val:i.val||'',type:i.type||'link',category:i.category||''}));
+    d.days = d.days.map((day,di) => {
+      const mapEvents = arr => (Array.isArray(arr)?arr:[]).map(e => ({
+        id:e.id||uid(), time:e.time||e.t||'', type:e.type||'map', icon:e.icon||e.emoji||'📍', title:typeof e.title==='object'?(e.title.ko||Object.values(e.title)[0]||''):e.title||'',
+        desc:typeof e.desc==='object'?(e.desc.ko||Object.values(e.desc)[0]||''):e.desc||'', map:e.map||e.loc||'', transport:typeof e.transport==='object'?(e.transport.ko||''):e.transport||(typeof e.trans==='object'?(e.trans.ko||''):e.trans||''),
+        cost:e.cost||'', link:e.link||'', note:e.note||(e.p?('주차 '+e.p):'')||(e.warn?'주의사항 확인':'') , isCommon:!!e.isCommon
+      }));
+      return {id:day.id||uid(), date:day.date||'', title:day.title||'', note:day.note||'', eventsA:mapEvents(day.eventsA||day.events||[]), eventsB:mapEvents(day.eventsB), eventsC:mapEvents(day.eventsC)};
+    });
+    return d;
+  }
+
+  function load(){
+    const h = location.hash;
+    if(h.startsWith('#json=')){
+      try{ data = normalize(JSON.parse(decodeURIComponent(h.slice(6)))); }
+      catch(e){ console.error('Cannot read preview data', e); }
+    }
+    if(h.startsWith('#data=')){
+      try{
+        if(!window.LZString) throw new Error('compression library unavailable');
+        const json = LZString.decompressFromEncodedURIComponent(h.slice(6));
+        data = normalize(JSON.parse(json));
+      }catch(e){ console.error(e); }
+    }
+    if(!data){
+      try{ data = normalize(JSON.parse($('#trip-data').textContent)); }
+      catch(e){ console.error('Cannot read embedded trip data', e); }
+    }
+    if(!data){ renderLanding(); return false; }
+    const key = 'tripv2_state_' + data.id;
+    try{ Object.assign(state, JSON.parse(localStorage.getItem(key)||'{}')); }catch(e){}
+    const today = findTodayIndex();
+    try{
+      if(today >= 0 && !sessionStorage.getItem('tripv2_day_picked_'+data.id)){
+        state.day = today; sessionStorage.setItem('tripv2_day_picked_'+data.id,'1');
+      }
+    }catch(e){ if(today >= 0) state.day = today; }
+    state.day = Math.max(0, Math.min(state.day||0, Math.max(0,data.days.length-1)));
+    if(!['ko','en','zh','th'].includes(state.lang)) state.lang='ko';
+    return true;
+  }
+
+  function saveState(){
+    try{ localStorage.setItem('tripv2_state_'+data.id, JSON.stringify(state)); }catch(e){}
+  }
+  function renderLanding(){
+    $('#hero').style.display='none'; $('#bottom-nav').style.display='none';
+    $('#main').innerHTML = `<div class="landing"><div class="landing-card"><div class="landing-emoji">🧳</div><h2>여행 데이터가 없어요</h2><p>빌더에서 일정을 만든 뒤 미리보기를 열거나 공유 링크로 접속해 주세요.</p><a href="builder.html">여행 계획 만들기</a></div></div>`;
+  }
+  function formatDate(iso){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(iso||'')) return iso||'';
+    const d = new Date(iso+'T00:00:00');
+    const dayNames = {
+      ko: ['일','월','화','수','목','금','토'],
+      en: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+      zh: ['周日','周一','周二','周三','周四','周五','周六'],
+      th: ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.']
+    };
+    const names = dayNames[state.lang] || dayNames.ko;
+    return `${d.getMonth()+1}/${d.getDate()} (${names[d.getDay()]})`;
+  }
+  function tripLength(){
+    if(data.startDate && data.endDate){
+      const a=new Date(data.startDate+'T00:00:00'), b=new Date(data.endDate+'T00:00:00');
+      const n=Math.round((b-a)/86400000)+1; if(n>0&&n<1000) return n;
+    }
+    return data.days.length;
+  }
+  function ddayText(){
+    if(!data.startDate) return '';
+    const today=new Date(); today.setHours(0,0,0,0);
+    const s=new Date(data.startDate+'T00:00:00'); const e=data.endDate?new Date(data.endDate+'T00:00:00'):s;
+    const diff=Math.round((s-today)/86400000);
+    if(today>=s&&today<=e) return ui('trip_in_progress');
+    if(diff===0) return ui('depart_today');
+    if(diff>0) return `D-${diff}`;
+    return '';
+  }
+  function findTodayIndex(){
+    const y = new Date(); const iso = `${y.getFullYear()}-${String(y.getMonth()+1).padStart(2,'0')}-${String(y.getDate()).padStart(2,'0')}`;
+    return data.days.findIndex(d => d.date === iso);
+  }
+  function currentPlanEvents(day){
+    let arr = state.mode==='B'?(day.eventsB||[]):state.mode==='C'?(day.eventsC||[]):(day.eventsA||[]);
+    if(state.mode!=='A') arr = [...arr, ...(day.eventsA||[]).filter(e=>e.isCommon)];
+    return [...arr].sort((a,b)=>(a.time||'99:99').localeCompare(b.time||'99:99'));
+  }
+  function renderChrome(){
+    document.body.className = 'theme-' + (data.theme||'forest');
+    document.documentElement.lang = state.lang === 'zh' ? 'zh-Hans' : state.lang;
+    applyAppearance();
+    const titleText=topText('title') || data.title;
+    const destinationText=topText('destination') || data.destination || 'TRIP GUIDE';
+    $('#title').textContent=titleText; $('#destination').textContent=destinationText;
+    document.title=titleText;
+    const parts=[]; if(data.startDate) parts.push(`${formatDate(data.startDate)}${data.endDate&&data.endDate!==data.startDate?' ~ '+formatDate(data.endDate):''}`); if(tripLength()) parts.push(`${tripLength()}${ui('days_suffix')}`); const dd=ddayText(); if(dd) parts.push(dd);
+    $('#hero-meta').innerHTML = parts.map(x=>`<span>${esc(x)}</span>`).join('<span>•</span>');
+    $('#nav-sch-label').textContent=ui('nav_sch'); $('#nav-chk-label').textContent=ui('nav_chk'); $('#nav-budget-label').textContent=ui('nav_budget'); $('#nav-info-label').textContent=ui('nav_info');
+    const langSel=$('#lang-select'); if(langSel) langSel.value=state.lang;
+    $('#share-btn').setAttribute('aria-label',ui('share'));
+    const sw=$('#plan-switch');
+    if(data.useMulti){
+      const plans=[['A',data.planA||'Plan A'],['B',data.planB||'Plan B'],['C',data.planC||'Plan C']].filter(([k,n])=>k==='A'||n);
+      sw.hidden=false; sw.innerHTML=plans.map(([k,n])=>`<button class="plan-btn ${state.mode===k?'active':''}" data-mode="${k}">${esc(n)}</button>`).join('');
+    }else sw.hidden=true;
+    $$('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===state.tab));
+  }
+  function render(){
+    renderChrome(); const c=$('#content');
+    if(state.tab==='sch') c.innerHTML=renderSchedule();
+    else if(state.tab==='chk') c.innerHTML=renderChecks();
+    else if(state.tab==='budget') c.innerHTML=renderBudget();
+    else c.innerHTML=renderInfo();
+  }
+  function renderSchedule(){
+    if(!data.days.length) return `<div class="card"><div class="empty">${esc(ui('no_schedule'))}</div></div>`;
+    const todayIdx=findTodayIndex();
+    const tabs=data.days.map((d,i)=>`<button class="day-btn ${i===state.day?'active':''}" data-day="${i}">Day ${i+1}<br><span style="font-weight:650;opacity:.72">${esc(formatDate(d.date))}</span></button>`).join('');
+    const day=data.days[state.day]||data.days[0], evs=currentPlanEvents(day);
+    const total=evs.length, done=evs.filter(e=>state.done[e.id]).length, pct=total?Math.round(done/total*100):0;
+    const head=`<div class="today-bar"><div class="day-tabs">${tabs}</div>${todayIdx>=0?`<button class="today-btn" data-day="${todayIdx}">${esc(ui('today'))}</button>`:''}</div>
+      ${data.tips.length?`<div class="card tips"><div class="tips-title">${esc(ui('trip_points'))}</div>${data.tips.filter(t=>t.text).map(t=>`<div class="tip">${esc(localize(t,'text'))}</div>`).join('')}</div>`:''}
+      <div class="card"><div class="day-head"><div class="day-date">DAY ${state.day+1} · ${esc(formatDate(day.date))}</div><div class="day-title">${esc(localize(day,'title')||ui('schedule'))}</div>${day.note?`<div class="day-note">${esc(localize(day,'note'))}</div>`:''}<div class="progress"><span style="width:${pct}%"></span></div><div class="progress-text">${esc(ui('schedule'))} ${done}/${total} ${esc(ui('complete'))}</div></div><div class="timeline">`;
+    const body=evs.length?evs.map(e=>renderEvent(e)).join(''):`<div class="empty">${esc(ui('no_plan'))}</div>`;
+    const previous=data.days[state.day-1], next=data.days[state.day+1];
+    const pager=`<nav class="day-pager" aria-label="Day navigation">
+      <button type="button" class="day-pager-btn previous" ${previous?`data-day="${state.day-1}"`:'disabled'}>
+        <span class="day-pager-arrow" aria-hidden="true">←</span>
+        <span class="day-pager-copy"><strong>${esc(ui('prev'))}</strong><small>${previous?esc(formatDate(previous.date)):esc(ui('first_day'))}</small></span>
+      </button>
+      <button type="button" class="day-pager-btn next" ${next?`data-day="${state.day+1}"`:'disabled'}>
+        <span class="day-pager-copy"><strong>${esc(ui('next'))}</strong><small>${next?esc(formatDate(next.date)):esc(ui('last_day'))}</small></span>
+        <span class="day-pager-arrow" aria-hidden="true">→</span>
+      </button>
+      <p class="day-pager-position">DAY ${state.day+1} / ${data.days.length}</p>
+    </nav>`;
+    return head+body+'</div></div>'+pager;
+  }
+  function renderEvent(e){
+    const done=!!state.done[e.id];
+    const timeText=localize(e,'time') || e.time || ui('time_unknown');
+    const transport=localize(e,'transport'), cost=localize(e,'cost'), note=localize(e,'note');
+    const chips=[]; if(e.isCommon) chips.push(`<span class="chip common">${esc(ui('common'))}</span>`); if(transport) chips.push(`<span class="chip transport">🚆 ${esc(transport)}</span>`); if(cost) chips.push(`<span class="chip cost">💵 ${esc(cost)}</span>`); if(note) chips.push(`<span class="chip note">⚠ ${esc(note)}</span>`);
+    const acts=[]; if(e.map) acts.push(`<button class="action primary" data-map="${esc(e.map)}">📍 ${esc(ui('map'))}</button>`); if(e.map) acts.push(`<button class="action" data-copy="${esc(e.map)}">${esc(ui('copy'))}</button>`); if(e.link) acts.push(`<button class="action" data-link="${esc(e.link)}">🔗 ${esc(ui('link'))}</button>`);
+    return `<div class="event ${done?'done':''}"><div class="event-icon">${esc(e.icon||'📍')}</div><div class="event-main"><div class="event-top"><span class="time">${esc(timeText)}</span><button class="event-done-btn" data-done="${esc(e.id)}" aria-label="${esc(ui('complete'))}">${done?'✓':''}</button></div><div class="event-title">${esc(localize(e,'title')||ui('no_title'))}</div>${e.desc?`<div class="event-desc">${esc(localize(e,'desc'))}</div>`:''}${chips.length?`<div class="chips">${chips.join('')}</div>`:''}${acts.length?`<div class="actions">${acts.join('')}</div>`:''}</div></div>`;
+  }
+  function renderChecks(){
+    const list=(data.checks||[]).filter(c=>!data.useMulti || (c.plans||['A','B','C']).includes(state.mode));
+    const done=list.filter(c=>state.checks[c.id]).length;
+    return `<div class="card"><div class="section-title">${esc(ui('items_check'))} · ${done}/${list.length} ${esc(ui('complete'))}</div>${list.length?list.map(c=>`<div class="check-row ${state.checks[c.id]?'checked':''}"><button class="check-btn" data-check="${esc(c.id)}">${state.checks[c.id]?'✓':''}</button><div class="check-text">${esc(localize(c,'text'))}</div>${c.category?`<span class="tag">${esc(localize(c,'category'))}</span>`:''}</div>`).join(''):`<div class="empty">${esc(ui('check_empty'))}</div>`}</div>`;
+  }
+  function money(n){
+    const localeMap = {ko:'ko-KR', en:'en-US', zh:'zh-CN', th:'th-TH'};
+    return new Intl.NumberFormat(localeMap[state.lang] || 'ko-KR').format(Number(n)||0) + ' ' + esc(data.currency||'');
+  }
+  function renderBudget(){
+    const list=data.budgets||[]; const total=list.reduce((s,b)=>s+(Number(b.amount)||0),0); const paid=list.reduce((s,b)=>s+((state.budgetPaid[b.id]??b.paid)?(Number(b.amount)||0):0),0);
+    return `<div class="card"><div class="budget-summary"><div class="metric"><small>${esc(ui('budget_total'))}</small><strong>${money(total)}</strong></div><div class="metric"><small>${esc(ui('paid'))}</small><strong>${money(paid)}</strong></div></div>${list.length?list.map(b=>{const p=state.budgetPaid[b.id]??b.paid;return `<div class="budget-row ${p?'paid':''}" data-budget="${esc(b.id)}"><div style="flex:1"><div class="budget-name">${esc(localize(b,'label')||ui('item'))}</div>${b.category?`<div class="budget-cat">${esc(localize(b,'category'))}</div>`:''}</div><div class="budget-amt">${money(b.amount)}</div></div>`}).join(''):`<div class="empty">${esc(ui('budget_empty'))}</div>`}</div>`;
+  }
+  function renderInfo(){
+    const list=data.infos||[]; return `<div class="card"><div class="section-title">${esc(ui('quick'))}</div>${list.length?list.map(i=>{const icon=i.type==='tel'?'📞':i.type==='map'?'📍':i.type==='copy'?'📋':i.type==='text'?'📝':'🔗';const go=i.type==='tel'?ui('call'):i.type==='map'?ui('view_map'):i.type==='copy'?ui('copy'):i.type==='text'?ui('view'):ui('open');return `<div class="info-row" data-info="${esc(i.id)}"><div class="info-icon">${icon}</div><div class="info-text"><div class="info-label">${esc(localize(i,'label')||ui('info'))}</div><div class="info-val">${esc(i.val||'')}</div></div><span class="go">${esc(go)}</span></div>`}).join(''):`<div class="empty">${esc(ui('info_empty'))}</div>`}</div>`;
+  }
+  function safeOpen(url){ try{ const u=new URL(url,location.href); if(['http:','https:'].includes(u.protocol)) window.open(u.href,'_blank','noopener'); else toast(ui('cannot_open')); }catch(e){ toast(ui('check_link')); } }
+  function openMap(q){
+    if(/^https?:\/\//i.test(q)) safeOpen(q);
+    else window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q),'_blank','noopener');
+  }
+  function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),1500)}
+
+  function isLocalPreview(){
+    return ['file:','blob:','data:'].includes(location.protocol) ||
+      ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+  }
+
+  function downloadTripJSON(){
+    const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'mini-bangkok-2026-12.json';
+    a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  }
+  async function share(){
+    if(isLocalPreview()){
+      downloadTripJSON();
+      alert('이 HTML은 기기에 저장된 여행 파일이에요. 공개 웹주소가 만들어지는 것은 아니에요. HTML 파일 자체를 보내거나, 방금 저장한 JSON 백업을 상대방의 편집기에서 불러오세요.');
+      return;
+    }
+    const shareTitle=topText('title')||data.title; const shareDest=topText('destination')||data.destination; const payload={title:shareTitle,text:(shareDest?shareDest+' · ':'')+shareTitle,url:location.href};
+    if(navigator.share){try{await navigator.share(payload);return}catch(e){if(e.name==='AbortError')return}}
+    try{await navigator.clipboard.writeText(location.href);toast(ui('link_copied'))}catch(e){prompt('링크를 복사하세요',location.href)}
+  }
+  async function handleInfo(id){
+    const i=data.infos.find(x=>x.id===id); if(!i)return;
+    const label=localize(i,'label')||i.label;
+    if(i.type==='tel'){ if(confirm(`${label}\n${i.val}\n\n${ui('call_confirm')}`)) location.href='tel:'+i.val; }
+    else if(i.type==='map') openMap(i.val);
+    else if(i.type==='copy'){ try{await navigator.clipboard.writeText(i.val); toast(ui('copied'));}catch(e){prompt(ui('copy'),i.val);} }
+    else if(i.type==='text') alert(`${label}\n\n${i.val}`);
+    else if(i.val) safeOpen(i.val);
+  }
+  document.addEventListener('click', async e=>{
+    const tab=e.target.closest('[data-tab]'); if(tab){state.tab=tab.dataset.tab;render();$('#main').scrollTop=0;saveState();return}
+    const day=e.target.closest('[data-day]'); if(day){
+      const index=Number(day.dataset.day);
+      if(day.disabled||!Number.isInteger(index)||index<0||index>=data.days.length)return;
+      state.day=index; render();
+      $(`.day-btn[data-day="${index}"]`)?.focus({preventScroll:true});
+      $('#main').scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      saveState(); return;
+    }
+    const mode=e.target.closest('[data-mode]'); if(mode){state.mode=mode.dataset.mode;render();saveState();return}
+    const done=e.target.closest('[data-done]'); if(done){state.done[done.dataset.done]=!state.done[done.dataset.done];render();saveState();return}
+    const chk=e.target.closest('[data-check]'); if(chk){state.checks[chk.dataset.check]=!state.checks[chk.dataset.check];render();saveState();return}
+    const bud=e.target.closest('[data-budget]'); if(bud){const b=data.budgets.find(x=>x.id===bud.dataset.budget);const cur=state.budgetPaid[b.id]??b.paid;state.budgetPaid[b.id]=!cur;render();saveState();return}
+    const map=e.target.closest('[data-map]'); if(map){openMap(map.dataset.map);return}
+    const link=e.target.closest('[data-link]'); if(link){safeOpen(link.dataset.link);return}
+    const copy=e.target.closest('[data-copy]'); if(copy){try{await navigator.clipboard.writeText(copy.dataset.copy);toast(ui('place_copied'))}catch(err){}return}
+    const inf=e.target.closest('[data-info]'); if(inf){await handleInfo(inf.dataset.info);return}
+  });
+  $('#share-btn').addEventListener('click',share);
+  $('#lang-select').addEventListener('change', e => {
+    state.lang = e.target.value;
+    render();
+    saveState();
+    $('#main').scrollTop = 0;
+  });
+  $('#theme-toggle').addEventListener('click',toggleAppearance);
+  loadAppearance();
+  applyAppearance();
+  if(location.hash.startsWith('#data=') && !window.LZString){
+    const script=document.createElement('script');
+    script.src='https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.4.4/lz-string.min.js';
+    script.onload=()=>{if(load()) render();};
+    script.onerror=()=>{
+      if(load()) render();
+      toast('압축 링크를 읽지 못해 이 파일의 기본 일정을 열었어요');
+    };
+    document.head.appendChild(script);
+  }else if(load()) render();
+})();
+</script>
+</body>
+</html>
